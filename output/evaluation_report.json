@@ -1,0 +1,1249 @@
+{
+  "summary": {
+    "generated_at_utc": "2026-12-18T12:04:17.891887+00:00",
+    "group": "Group 110 – News & Geopolitics",
+    "domain": "Global food security and export restrictions",
+    "corpus_chunks": 373,
+    "graph_node_count": 90,
+    "graph_edge_count": 211,
+    "questions_total": 10,
+    "accuracy_strict_vector": "3/10",
+    "accuracy_strict_graph": "6/10",
+    "accuracy_semantic_vector": "3/10",
+    "accuracy_semantic_graph": "10/10",
+    "hint_match_vector": "3/10",
+    "hint_match_graph": "10/10",
+    "multi_hop_questions": 5,
+    "hint_match_vector_multihop": "0/5",
+    "hint_match_graph_multihop": "5/5",
+    "avg_vector_latency_s": 0.085,
+    "avg_graph_latency_s": 0.148
+  },
+  "results": [
+    {
+      "timestamp_utc": "2026-12-18T12:04:15.831820+00:00",
+      "question": "When did India lift the broken rice export ban?",
+      "category": "factual",
+      "multi_hop": false,
+      "hint": "7 March 2025",
+      "hint_in_vector_answer": true,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": true,
+      "hint_strict_graph": true,
+      "vector_answer": "On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "oecd-p013-00000-4d8704fba4",
+      "vector_top_score": 0.8714,
+      "vector_context_ids": [
+        "oecd-p013-00000-4d8704fba4",
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p012-00913-16000fd4fb",
+        "oecd-p008-01833-ae6f93c934",
+        "oecd-p006-00000-6514b1fff6"
+      ],
+      "vector_latency_s": 0.324,
+      "graph_answer": "India lifted broken rice export ban on 7 March 2025.",
+      "graph_mode": "graph-validated",
+      "graph_top_chunk": "oecd-p013-00847-ca5b23664a",
+      "graph_top_score": 0.7875,
+      "graph_context_ids": [
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p013-00000-4d8704fba4",
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p012-00913-16000fd4fb",
+        "oecd-p006-00000-6514b1fff6"
+      ],
+      "graph_latency_s": 0.07,
+      "reasoning_paths": [
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Notably, India removed its export prohibitions, quotas, taxes, and minimum export prices (MEPs) on rice, thus removing nearly all its rice-targeted export restrictions with the exception of its licens",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice.",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "broken rice export ban",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "7 March 2025",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "India • On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "non-basmati white rice export ban",
+          "chunk_id": "oecd-p013-00847-ca5b23664a",
+          "page": 13,
+          "evidence_quote": "27 September 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "India",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 70,
+      "entities_matched": [
+        "India",
+        "rice export ban",
+        "broken rice export ban"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:16.109238+00:00",
+      "question": "When did India impose the broken rice export ban?",
+      "category": "factual",
+      "multi_hop": false,
+      "hint": "9 September 2022",
+      "hint_in_vector_answer": true,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": true,
+      "hint_strict_graph": true,
+      "vector_answer": "On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "oecd-p013-00000-4d8704fba4",
+      "vector_top_score": 0.8488,
+      "vector_context_ids": [
+        "oecd-p013-00000-4d8704fba4",
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p012-00913-16000fd4fb",
+        "oecd-p008-01833-ae6f93c934",
+        "oecd-p006-00000-6514b1fff6"
+      ],
+      "vector_latency_s": 0.061,
+      "graph_answer": "On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022.",
+      "graph_mode": "source fallback",
+      "graph_top_chunk": "oecd-p013-00847-ca5b23664a",
+      "graph_top_score": 0.7875,
+      "graph_context_ids": [
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p013-00000-4d8704fba4",
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p012-00913-16000fd4fb",
+        "oecd-p016-00000-ad110b6105"
+      ],
+      "graph_latency_s": 0.206,
+      "reasoning_paths": [
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Notably, India removed its export prohibitions, quotas, taxes, and minimum export prices (MEPs) on rice, thus removing nearly all its rice-targeted export restrictions with the exception of its licens",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice.",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "broken rice export ban",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "7 March 2025",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "India • On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "non-basmati white rice export ban",
+          "chunk_id": "oecd-p013-00847-ca5b23664a",
+          "page": 13,
+          "evidence_quote": "27 September 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "India",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 70,
+      "entities_matched": [
+        "India",
+        "rice export ban",
+        "broken rice export ban"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:16.206544+00:00",
+      "question": "Which country sourced grain from Brazil after disruptions in the Black Sea?",
+      "category": "multi_hop",
+      "multi_hop": true,
+      "hint": "Egypt",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": true,
+      "vector_answer": "Insufficient evidence",
+      "vector_mode": "",
+      "vector_top_chunk": "unctad2022_24-p024-00880-2fedf30d56",
+      "vector_top_score": 0.6133,
+      "vector_context_ids": [
+        "unctad2022_24-p024-00880-2fedf30d56",
+        "unctad2023-p055-00708-5e2492627e",
+        "sea-p005-00000-c5645bd772",
+        "unctad2023-p055-01256-bbc19fd0a9",
+        "unctad2023-p084-01747-2847cc5426"
+      ],
+      "vector_latency_s": 0.006,
+      "graph_answer": "Egypt sourced grain from Brazil.",
+      "graph_mode": "graph-validated",
+      "graph_top_chunk": "unctad2023-p046-02246-6b163b0bd7",
+      "graph_top_score": 0.75,
+      "graph_context_ids": [
+        "unctad2023-p046-02246-6b163b0bd7",
+        "sea-p004-00000-73dba71510",
+        "unctad2023-p079-02070-e3e9ed0193",
+        "sea-p002-00000-1f77902a86",
+        "unctad2022_44_45-p045-00869-b613f4adfa"
+      ],
+      "graph_latency_s": 0.081,
+      "reasoning_paths": [
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Brazil",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "United Kingdom",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "United States",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "South Africa",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Saudi Arabia",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Philippines",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Bangladesh",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Kazakhstan",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Indonesia",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Australia",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 78,
+      "entities_matched": [
+        "Brazil"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:16.620025+00:00",
+      "question": "What exceptions were made to India's wheat export ban?",
+      "category": "multi_hop",
+      "multi_hop": true,
+      "hint": "Bhutan and Nepal",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": false,
+      "vector_answer": "organic wheat flour",
+      "vector_mode": "model excerpt",
+      "vector_top_chunk": "oecd-p015-00877-364848f10d",
+      "vector_top_score": 0.7686,
+      "vector_context_ids": [
+        "oecd-p015-00877-364848f10d",
+        "oecd-p016-00000-ad110b6105",
+        "oecd-p015-01679-7e20edd188",
+        "oecd-p011-00825-7fe3fc0be9",
+        "oecd-p012-00913-16000fd4fb"
+      ],
+      "vector_latency_s": 0.062,
+      "graph_answer": "n end date on wheat to Nepal as an exemption to the export ban from 13 May and Maida/Semolina to Bhutan as an exemption to the export ban from 27 Aug",
+      "graph_mode": "graph-synthesized",
+      "graph_top_chunk": "oecd-p016-00000-ad110b6105",
+      "graph_top_score": 0.7875,
+      "graph_context_ids": [
+        "oecd-p016-00000-ad110b6105",
+        "oecd-p015-01679-7e20edd188",
+        "oecd-p015-00000-92aa1922a7",
+        "oecd-p020-00000-8f3d13d3bb",
+        "oecd-p013-00000-4d8704fba4"
+      ],
+      "graph_latency_s": 0.343,
+      "reasoning_paths": [
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Notably, India removed its export prohibitions, quotas, taxes, and minimum export prices (MEPs) on rice, thus removing nearly all its rice-targeted export restrictions with the exception of its licens",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice.",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "broken rice export ban",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "7 March 2025",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "India • On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "non-basmati white rice export ban",
+          "chunk_id": "oecd-p013-00847-ca5b23664a",
+          "page": 13,
+          "evidence_quote": "27 September 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "India",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 94,
+      "entities_matched": [
+        "India",
+        "wheat export ban"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:16.857069+00:00",
+      "question": "When did India ban non-basmati white rice exports?",
+      "category": "factual",
+      "multi_hop": false,
+      "hint": "20 July 2023",
+      "hint_in_vector_answer": true,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": true,
+      "hint_strict_graph": true,
+      "vector_answer": "On 27 September 2024, India lifted an export prohibition on non-basmati white rice that had been in place since 20 July 2023 and replaced it with an MEP that lasted until 22 October 2024.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "oecd-p013-00847-ca5b23664a",
+      "vector_top_score": 0.7978,
+      "vector_context_ids": [
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p013-00000-4d8704fba4",
+        "bank-p011-02236-faf5fe27ae",
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p012-00913-16000fd4fb"
+      ],
+      "vector_latency_s": 0.066,
+      "graph_answer": "This tax was interrupted by an export ban of non-basmati white rice on 20 July 2023, which was later removed on 27 September 2024 and replaced with an MEP that lasted until 22 October 2024.",
+      "graph_mode": "source fallback",
+      "graph_top_chunk": "oecd-p013-01679-2ea1b6a7b8",
+      "graph_top_score": 0.7738,
+      "graph_context_ids": [
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p013-00000-4d8704fba4",
+        "bank-p011-02236-faf5fe27ae",
+        "oecd-p016-00000-ad110b6105"
+      ],
+      "graph_latency_s": 0.163,
+      "reasoning_paths": [
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Notably, India removed its export prohibitions, quotas, taxes, and minimum export prices (MEPs) on rice, thus removing nearly all its rice-targeted export restrictions with the exception of its licens",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice.",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "broken rice export ban",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "7 March 2025",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "India • On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "non-basmati white rice export ban",
+          "chunk_id": "oecd-p013-00847-ca5b23664a",
+          "page": 13,
+          "evidence_quote": "27 September 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "India",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 70,
+      "entities_matched": [
+        "India"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:16.981572+00:00",
+      "question": "When was the ban on non-basmati white rice lifted?",
+      "category": "factual",
+      "multi_hop": false,
+      "hint": "27 September 2024",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": true,
+      "vector_answer": "This ban exempted non-basmati broken rice.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "oecd-p013-00000-4d8704fba4",
+      "vector_top_score": 0.8591,
+      "vector_context_ids": [
+        "oecd-p013-00000-4d8704fba4",
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p013-02405-ddc413b1c9",
+        "oecd-p012-00000-e6ddb7c039"
+      ],
+      "vector_latency_s": 0.062,
+      "graph_answer": "India lifted non-basmati white rice export ban on 27 September 2024.",
+      "graph_mode": "graph-validated",
+      "graph_top_chunk": "oecd-p013-01679-2ea1b6a7b8",
+      "graph_top_score": 0.75,
+      "graph_context_ids": [
+        "oecd-p013-01679-2ea1b6a7b8",
+        "oecd-p013-00847-ca5b23664a",
+        "oecd-p012-01690-a495ab0439",
+        "oecd-p012-00913-16000fd4fb",
+        "oecd-p013-02405-ddc413b1c9"
+      ],
+      "graph_latency_s": 0.06,
+      "reasoning_paths": [],
+      "traversal_steps": 0,
+      "entities_matched": []
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:17.106170+00:00",
+      "question": "What role did the Black Sea Grain Initiative play for Ukraine?",
+      "category": "multi_hop",
+      "multi_hop": true,
+      "hint": "enabled grain exports",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": false,
+      "vector_answer": ": the role of the Black Sea Grain Initiative in bringing Ukrainian grain to the world.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "unctad2023-p055-01256-bbc19fd0a9",
+      "vector_top_score": 0.8661,
+      "vector_context_ids": [
+        "unctad2023-p055-01256-bbc19fd0a9",
+        "unctad2023-p055-00708-5e2492627e",
+        "sea-p002-00000-1f77902a86",
+        "unctad2023-p045-01595-69055e0cca",
+        "sea-p009-00000-b9ee697b2a"
+      ],
+      "vector_latency_s": 0.059,
+      "graph_answer": "The Black Sea Initiative enabled Ukraine grain exports.",
+      "graph_mode": "graph-direct",
+      "graph_top_chunk": "sea-p002-00000-1f77902a86",
+      "graph_top_score": 0.7875,
+      "graph_context_ids": [
+        "sea-p002-00000-1f77902a86",
+        "unctad2023-p045-01595-69055e0cca",
+        "unctad2023-p045-04338-c149e34ced",
+        "sea-p007-00000-abc62fbcf0",
+        "sea-p008-00000-0c067e9fec"
+      ],
+      "graph_latency_s": 0.036,
+      "reasoning_paths": [
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Bulgaria",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Slovakia",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Romania",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Hungary",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Poland",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction export restriction",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "10 OECD INVENTORY OF EXPORT RESTRICTIONS ON STAPLE CROPS: POLICY TRENDS UP TO 2025 © OECD 2025 Ukraine • On 1 January 2024, Ukraine imposed export licensing requirements on several goods including mai",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "wheat export ban",
+          "chunk_id": "oecd-p016-01718-3ec146d2b0",
+          "page": 16,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "wheat export ban",
+          "predicate": "EXCEPTED_FOR",
+          "object": "Nepal",
+          "chunk_id": "oecd-p015-01679-7e20edd188",
+          "page": 15,
+          "evidence_quote": "n end date on wheat to Nepal as an exemption to the export ban from 13 May",
+          "confidence": 0.87
+        },
+        {
+          "subject": "wheat export ban",
+          "predicate": "EXCEPTED_FOR",
+          "object": "Bhutan",
+          "chunk_id": "oecd-p016-00000-ad110b6105",
+          "page": 16,
+          "evidence_quote": "n end date on wheat to Bhutan as an exemption to the export ban from 13 May",
+          "confidence": 0.87
+        }
+      ],
+      "traversal_steps": 102,
+      "entities_matched": [
+        "Ukraine",
+        "Black Sea Grain Initiative"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:17.212922+00:00",
+      "question": "How did Black Sea disruptions affect grain-importing countries?",
+      "category": "multi_hop",
+      "multi_hop": true,
+      "hint": "Egypt, Africa, alternative suppliers",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": false,
+      "vector_answer": "15 A TRADE HOPE: The Impact of the Black Sea Grain Initiative",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "sea-p015-00000-faa1226948",
+      "vector_top_score": 0.7711,
+      "vector_context_ids": [
+        "sea-p015-00000-faa1226948",
+        "unctad2023-p084-01747-2847cc5426",
+        "sea-p005-00000-c5645bd772",
+        "unctad2022_22-p022-03486-cbe6c2b7b8",
+        "sea-p004-00000-73dba71510"
+      ],
+      "vector_latency_s": 0.059,
+      "graph_answer": "Black Sea disruptions affected grain-importing countries including Egypt, Russian Federation, Ethiopia, Jordan, Lebanon, Libya, Morocco, which turned to alternative suppliers such as Russian Federation, United States, Brazil.",
+      "graph_mode": "graph-direct",
+      "graph_top_chunk": "sea-p003-00000-1eda75c7a9",
+      "graph_top_score": 0.75,
+      "graph_context_ids": [
+        "sea-p003-00000-1eda75c7a9",
+        "sea-p006-00000-e0d5caf5aa",
+        "sea-p004-00000-73dba71510",
+        "unctad2023-p045-03370-e0edbef8ed",
+        "unctad2023-p051-03470-db08d654e5"
+      ],
+      "graph_latency_s": 0.026,
+      "reasoning_paths": [
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "United Kingdom",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Russia-Ukraine conflict",
+          "predicate": "AFFECTED",
+          "object": "United Kingdom",
+          "chunk_id": "unctad2023-p042-02588-0be87ad2eb",
+          "page": 42,
+          "evidence_quote": "In the context of the war in Ukraine, the United Kingdom, the United States and the European Union, have applied restrictive economic measures to the trade of Russian crude oil, refned petroleum produ",
+          "confidence": 0.75
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "United States",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "Russia-Ukraine conflict",
+          "predicate": "AFFECTED",
+          "object": "United States",
+          "chunk_id": "unctad2023-p042-02588-0be87ad2eb",
+          "page": 42,
+          "evidence_quote": "In the context of the war in Ukraine, the United Kingdom, the United States and the European Union, have applied restrictive economic measures to the trade of Russian crude oil, refned petroleum produ",
+          "confidence": 0.75
+        },
+        {
+          "subject": "United States",
+          "predicate": "SOURCED_FROM",
+          "object": "Brazil",
+          "chunk_id": "unctad2022_44_45-p045-00869-b613f4adfa",
+          "page": 45,
+          "evidence_quote": "United States imports from Brazil",
+          "confidence": 0.65
+        },
+        {
+          "subject": "United States",
+          "predicate": "SOURCED_FROM",
+          "object": "Canada",
+          "chunk_id": "unctad2022_44_45-p045-00869-b613f4adfa",
+          "page": 45,
+          "evidence_quote": "United States imports from Canada",
+          "confidence": 0.65
+        },
+        {
+          "subject": "Brazil",
+          "predicate": "SOURCED_FROM",
+          "object": "United States",
+          "chunk_id": "unctad2022_44_45-p045-00869-b613f4adfa",
+          "page": 45,
+          "evidence_quote": "Brazil imports from United States",
+          "confidence": 0.65
+        },
+        {
+          "subject": "China",
+          "predicate": "SOURCED_FROM",
+          "object": "United States",
+          "chunk_id": "unctad2022_44_45-p045-00869-b613f4adfa",
+          "page": 45,
+          "evidence_quote": "China is also expected to import from Brazil and from the United States",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Egypt",
+          "predicate": "SOURCED_FROM",
+          "object": "United States",
+          "chunk_id": "unctad2024_35_36-p035-00000-1c98cb78ac",
+          "page": 35,
+          "evidence_quote": "Review of maritime transport 2024 Navigating maritime chokepoints 18 For example, disruptions in the Black Sea have led Egypt to source grain from Brazil or the United States instead of Ukraine",
+          "confidence": 0.72
+        },
+        {
+          "subject": "United States",
+          "predicate": "SOURCED_FROM",
+          "object": "Viet Nam",
+          "chunk_id": "unctad2022_43-p043-00856-e903eaf0a5",
+          "page": 43,
+          "evidence_quote": "17 Because of these disruptions, between February and April 2022 the proportion of United States imports that came from China fell, though this was offset by rising imports from Viet Nam, the Republic",
+          "confidence": 0.72
+        }
+      ],
+      "traversal_steps": 105,
+      "entities_matched": [
+        "Black Sea disruptions"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:17.667229+00:00",
+      "question": "What is the OECD's inventory of export restrictions on staple crops?",
+      "category": "factual",
+      "multi_hop": false,
+      "hint": "OECD inventory of restrictions on wheat, rice, cereals",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": false,
+      "vector_answer": "15 OECD INVENTORY OF EXPORT RESTRICTIONS ON STAPLE CROPS: POLICY TRENDS UP TO 2025 © OECD 2025 (Figure 2.7).",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "oecd-p017-00000-a1ae8e0868",
+      "vector_top_score": 0.9258,
+      "vector_context_ids": [
+        "oecd-p017-00000-a1ae8e0868",
+        "oecd-p009-00000-b244cc132a",
+        "oecd-p015-00000-92aa1922a7",
+        "oecd-p011-00000-086b8918cc",
+        "oecd-p023-00000-acb67c9617"
+      ],
+      "vector_latency_s": 0.093,
+      "graph_answer": "The OECD inventory covers restrictions on wheat, rice, maize, soybean.",
+      "graph_mode": "graph-direct",
+      "graph_top_chunk": "oecd-p024-01097-f18539ed13",
+      "graph_top_score": 0.75,
+      "graph_context_ids": [
+        "oecd-p024-01097-f18539ed13",
+        "oecd-p003-00000-fc162dea29",
+        "oecd-p025-00660-3bc9361e47",
+        "oecd-p025-00000-2cc9c14e41",
+        "oecd-p017-00000-a1ae8e0868"
+      ],
+      "graph_latency_s": 0.356,
+      "reasoning_paths": [
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Argentina ended its export quota on maize and removed its export tax on rice.",
+          "confidence": 0.68
+        },
+        {
+          "subject": "Argentina",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "Argentina",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "India • On 7 March 2025, India lifted an export prohibition on broken rice that had been in place since 9 September 2022",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "rice export ban",
+          "chunk_id": "oecd-p006-00000-6514b1fff6",
+          "page": 6,
+          "evidence_quote": "Notably, India removed its export prohibitions, quotas, taxes, and minimum export prices (MEPs) on rice, thus removing nearly all its rice-targeted export restrictions with the exception of its licens",
+          "confidence": 0.68
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "broken rice export ban",
+          "chunk_id": "oecd-p013-00000-4d8704fba4",
+          "page": 13,
+          "evidence_quote": "7 March 2025",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "LIFTED",
+          "object": "non-basmati white rice export ban",
+          "chunk_id": "oecd-p013-00847-ca5b23664a",
+          "page": 13,
+          "evidence_quote": "27 September 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "India",
+          "predicate": "IMPOSED",
+          "object": "export restriction",
+          "chunk_id": "oecd-p020-00910-fdbbe134a4",
+          "page": 20,
+          "evidence_quote": "• Concentration of restrictions from January 2024 to June 2025: Approximately 85% of export restrictions from January 2024 to June 2025 were imposed by four countries: India, Russia, Argentina, and Uk",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Black Sea disruptions",
+          "predicate": "AFFECTED",
+          "object": "India",
+          "chunk_id": "oecd-p023-02459-d6e3d189ca",
+          "page": 23,
+          "evidence_quote": "Launched in 2011 by the G20 Ministers of Agriculture following the food price hikes of 2007-08 and 2010, AMIS is composed of 29 members: the G20 members (Argentina, Australia, Brazil, Canada, China, t",
+          "confidence": 0.7
+        }
+      ],
+      "traversal_steps": 23,
+      "entities_matched": [
+        "export restriction"
+      ]
+    },
+    {
+      "timestamp_utc": "2026-12-18T12:04:17.891862+00:00",
+      "question": "Which international agreements address food security after the Russia-Ukraine conflict?",
+      "category": "multi_hop",
+      "multi_hop": true,
+      "hint": "Black Sea Grain Initiative, UNCTAD",
+      "hint_in_vector_answer": false,
+      "hint_in_graph_answer": true,
+      "hint_strict_vector": false,
+      "hint_strict_graph": true,
+      "vector_answer": "The continuation and effective implementation of both agreements are vital for global food security.",
+      "vector_mode": "source fallback",
+      "vector_top_chunk": "sea-p002-00862-f4f2c0da52",
+      "vector_top_score": 0.663,
+      "vector_context_ids": [
+        "sea-p002-00862-f4f2c0da52",
+        "sea-p002-00000-1f77902a86",
+        "unctad2023-p045-00000-0642146ba6",
+        "bank-p011-00756-741d8780a8",
+        "crisis_3_4-p004-00000-849aca9c98"
+      ],
+      "vector_latency_s": 0.059,
+      "graph_answer": "UNCTAD and FAO addressed food security through the Black Sea Grain Initiative in Ukraine.",
+      "graph_mode": "graph-synthesized",
+      "graph_top_chunk": "sea-p002-00862-f4f2c0da52",
+      "graph_top_score": 0.75,
+      "graph_context_ids": [
+        "sea-p002-00862-f4f2c0da52",
+        "sea-p002-00000-1f77902a86",
+        "bank-p005-00000-39ba69611e",
+        "unctad2022_44_45-p045-00000-b1c57a6d4b",
+        "unctad2023-p046-00000-c61b11c11b"
+      ],
+      "graph_latency_s": 0.141,
+      "reasoning_paths": [
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Bulgaria",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Slovakia",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Romania",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Hungary",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Poland",
+          "predicate": "IMPOSED",
+          "object": "maize export ban",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "export restriction export restriction",
+          "chunk_id": "oecd-p012-00000-e6ddb7c039",
+          "page": 12,
+          "evidence_quote": "10 OECD INVENTORY OF EXPORT RESTRICTIONS ON STAPLE CROPS: POLICY TRENDS UP TO 2025 © OECD 2025 Ukraine • On 1 January 2024, Ukraine imposed export licensing requirements on several goods including mai",
+          "confidence": 0.72
+        },
+        {
+          "subject": "Ukraine",
+          "predicate": "IMPOSED",
+          "object": "wheat export ban",
+          "chunk_id": "oecd-p016-01718-3ec146d2b0",
+          "page": 16,
+          "evidence_quote": "1 January 2024",
+          "confidence": 0.9
+        },
+        {
+          "subject": "wheat export ban",
+          "predicate": "EXCEPTED_FOR",
+          "object": "Nepal",
+          "chunk_id": "oecd-p015-01679-7e20edd188",
+          "page": 15,
+          "evidence_quote": "n end date on wheat to Nepal as an exemption to the export ban from 13 May",
+          "confidence": 0.87
+        },
+        {
+          "subject": "wheat export ban",
+          "predicate": "EXCEPTED_FOR",
+          "object": "Bhutan",
+          "chunk_id": "oecd-p016-00000-ad110b6105",
+          "page": 16,
+          "evidence_quote": "n end date on wheat to Bhutan as an exemption to the export ban from 13 May",
+          "confidence": 0.87
+        }
+      ],
+      "traversal_steps": 117,
+      "entities_matched": [
+        "Ukraine",
+        "Russia-Ukraine conflict",
+        "food security"
+      ]
+    }
+  ]
+}

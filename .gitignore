@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Large binary model files (download via fetch_models.py)
+models/*.onnx
+models/*.npy
+
+# Generated FAISS index and embeddings (rebuild via ingest.py)
+output/vector.faiss
+output/sentences.npy
+
+# Local secrets / environment
+.env
+*.local
