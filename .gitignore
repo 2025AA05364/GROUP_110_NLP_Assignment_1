@@ -8,11 +8,6 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Large binary model files (download via fetch_models.py)
-models/*.onnx
-models/*.npy
-
-
 # Local secrets / environment
 .env
 *.local
