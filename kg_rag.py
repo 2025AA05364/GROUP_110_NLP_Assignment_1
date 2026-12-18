@@ -640,6 +640,94 @@ def _graph_direct_answer(scored_facts: list, question: str, kg=None) -> dict | N
                 res["no_synthesize"] = True  # two-hop answer is self-contained; T5 degrades quality
                 return res
 
+    # ── Compound entity-anchored handler ─────────────────────────────────────
+    # Handles compound questions like
+    #   "Who sourced X from [Entity], and what did [Entity] impose/lift?"
+    # Rules:
+    #   • Fires only when query contains "and" PLUS a sourcing verb AND an
+    #     action verb — avoids interfering with single-predicate handlers.
+    #   • Anchors to KG nodes explicitly named in the query (≥4 chars).
+    #   • Reports "no evidence" for the missing leg rather than returning
+    #     facts about an unrelated entity.
+    #   • Never returns unless at least one leg is answerable.
+    if (re.search(r'\band\b', q_lower) and kg is not None and
+            re.search(r'\b(source\w*|import\w*)\b', q_lower) and
+            re.search(r'\b(impos\w*|ban\w*|restrict\w*|prohibit\w*|lift\w*|remov\w*)\b',
+                      q_lower)):
+        named_entities = [
+            node for node in kg.nodes
+            if len(node) >= 4 and node.lower() in q_lower
+        ]
+        for anchor in named_entities:
+            anchor_lo = anchor.lower()
+
+            # Leg A — anchor is OBJECT of SOURCED_FROM: "X sourced from anchor"
+            sf_as_source = [
+                e for e in kg.edges
+                if e.get("predicate") == "SOURCED_FROM"
+                and e.get("object", "").lower() == anchor_lo
+            ]
+
+            # Leg B — anchor is SUBJECT of IMPOSED / LIFTED
+            action_edges: list = []
+            if re.search(r'\b(impos\w*|ban\w*|restrict\w*|prohibit\w*)\b', q_lower):
+                action_edges += [
+                    e for e in kg.edges
+                    if e.get("subject", "").lower() == anchor_lo
+                    and e.get("predicate") == "IMPOSED"
+                ]
+            if re.search(r'\b(lift\w*|remov\w*|end\w*|abolish\w*)\b', q_lower):
+                action_edges += [
+                    e for e in kg.edges
+                    if e.get("subject", "").lower() == anchor_lo
+                    and e.get("predicate") == "LIFTED"
+                ]
+
+            # Skip this anchor if it has no relevant edges at all
+            if not sf_as_source and not action_edges:
+                continue
+
+            parts: list = []
+            edges_used: list = []
+
+            if sf_as_source:
+                e = sf_as_source[0]
+                parts.append(
+                    f"{e.get('subject', '')} sourced grain from {anchor}"
+                )
+                edges_used.append(e)
+            else:
+                # Insufficient evidence for leg A — report explicitly
+                parts.append(
+                    f"No corpus evidence was found that any country sourced "
+                    f"grain from {anchor}"
+                )
+
+            if action_edges:
+                e = action_edges[0]
+                parts.append(
+                    f"{anchor} {e.get('predicate', '').lower()} "
+                    f"{e.get('object', '')}"
+                )
+                edges_used.append(e)
+            else:
+                pred_word = (
+                    "imposed" if re.search(
+                        r'\b(impos\w*|ban\w*|restrict\w*)\b', q_lower)
+                    else "lifted"
+                )
+                parts.append(
+                    f"no {pred_word} restriction data was found for {anchor}"
+                )
+
+            if not edges_used:
+                continue  # nothing answerable — try next anchor
+
+            answer = ". ".join(p[:1].upper() + p[1:] for p in parts) + "."
+            res = _result(answer, edges_used)
+            res["no_synthesize"] = True
+            return res
+
     if not scored_facts or scored_facts[0][0] < 4:
         return None
 
@@ -688,20 +776,27 @@ def _graph_direct_answer(scored_facts: list, question: str, kg=None) -> dict | N
                     score += len(ctx_tokens & set(re.findall(r'\b\w{3,}\b', adj_txt)))
                 return score
 
-            pool = sf_on_topic if sf_on_topic else sf_edges
-            best = max(pool, key=_ctx)
-            s, o = best[2].get("subject", ""), best[2].get("object", "")
-            # Include one AFFECTED context edge from a different doc (cross-doc provenance)
-            answer_doc = best[2].get("doc_id", "")
-            ctx_affected: list = []
-            if kg is not None:
-                for adj_e in kg.adjacency.get(s, []):
-                    if adj_e.get("predicate") == "AFFECTED" and adj_e.get("object", "") == s:
-                        ctx_doc = adj_e.get("doc_id", "")
-                        if ctx_doc and ctx_doc != answer_doc:
-                            ctx_affected.append(adj_e)
-                            break
-            return _result(f"{s} sourced grain from {o}.", [best[2]] + ctx_affected)
+            # Only fall back to all SOURCED_FROM edges when the query named no specific
+            # source/destination entity.  If q_obj_tokens is non-empty the query did
+            # specify an entity (e.g. "from India") but no matching edge exists; fall
+            # through rather than returning a misleading answer about a different entity.
+            pool = sf_on_topic if sf_on_topic else ([] if q_obj_tokens else sf_edges)
+            if not pool:
+                pass
+            else:
+                best = max(pool, key=_ctx)
+                s, o = best[2].get("subject", ""), best[2].get("object", "")
+                # Include one AFFECTED context edge from a different doc (cross-doc provenance)
+                answer_doc = best[2].get("doc_id", "")
+                ctx_affected: list = []
+                if kg is not None:
+                    for adj_e in kg.adjacency.get(s, []):
+                        if adj_e.get("predicate") == "AFFECTED" and adj_e.get("object", "") == s:
+                            ctx_doc = adj_e.get("doc_id", "")
+                            if ctx_doc and ctx_doc != answer_doc:
+                                ctx_affected.append(adj_e)
+                                break
+                return _result(f"{s} sourced grain from {o}.", [best[2]] + ctx_affected)
 
     # "What exceptions / which countries were exempt …" → EXCEPTED_FOR predicate
     if re.search(r'\bexceptions?\b', q_lower):

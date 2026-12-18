@@ -133,6 +133,16 @@ UNSEEN_QUESTIONS = [
         "multi_hop": True,
         "category": "unseen",
     },
+    # BUG-01 regression: compound entity-anchored question.
+    # Graph RAG must NOT return facts about an unrelated entity (Ukraine/Russia)
+    # when the question explicitly anchors on a named entity (India).
+    {
+        "question": "Which country sourced grain from India, and what export restriction did India impose?",
+        "hint": "India imposed",
+        "negative_hint": "ukraine",   # answer must NOT be about Ukraine/Russia
+        "multi_hop": True,
+        "category": "regression",
+    },
 ]
 
 
@@ -296,11 +306,21 @@ def main() -> None:
         graph_correct      = _hint_match(hint, result["graph_answer"]) if hint else None
         vec_strict         = _hint_strict(hint, result["vector_answer"]) if hint else None
         graph_strict       = _hint_strict(hint, result["graph_answer"]) if hint else None
+
+        # Negative-hint check: answer must NOT contain this token (entity-grounding guard)
+        neg_hint = q_info.get("negative_hint", "")
+        graph_neg_fail = bool(neg_hint and neg_hint.lower() in result["graph_answer"].lower())
+        vec_neg_fail   = bool(neg_hint and neg_hint.lower() in result["vector_answer"].lower())
+
         print(f"  Vector ({result['vector_latency_s']}s): {vec_a}")
         print(f"  Graph  ({result['graph_latency_s']}s): {gph_a}")
         if hint:
             print(f"  Strict  — Vector: {'✓' if vec_strict else '✗'}  Graph: {'✓' if graph_strict else '✗'}")
             print(f"  Semantic— Vector: {'✓' if vec_correct else '✗'}  Graph: {'✓' if graph_correct else '✗'}")
+        if neg_hint:
+            print(f"  NegGuard— Vector: {'✗ FAIL' if vec_neg_fail else '✓ pass'}  "
+                  f"Graph: {'✗ FAIL' if graph_neg_fail else '✓ pass'}  "
+                  f"(must not contain '{neg_hint}')")
         print(f"  Traversal paths found: {result['traversal_steps']}")
         print()
 
@@ -310,10 +330,13 @@ def main() -> None:
             "category": q_info.get("category", ""),
             "multi_hop": q_info.get("multi_hop", False),
             "hint": hint,
+            "negative_hint": neg_hint,
             "hint_in_vector_answer": vec_correct,
             "hint_in_graph_answer": graph_correct,
             "hint_strict_vector": vec_strict,
             "hint_strict_graph": graph_strict,
+            "graph_neg_guard_pass": (not graph_neg_fail) if neg_hint else None,
+            "vec_neg_guard_pass":   (not vec_neg_fail)   if neg_hint else None,
             **result,
         })
 
