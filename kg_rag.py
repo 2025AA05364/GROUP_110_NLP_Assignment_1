@@ -105,7 +105,7 @@ def _generalized_extract(text, chunk, doc_id, source_id, page, url):
                 continue
             m = re.search(
                 rf"\b{re.escape(country)}\b.{{0,80}}?"
-                r"\b(imports?|sources?|buys?|purchases?|procures?)\b"
+                r"\b(imports?|importing|sources?|sourcing|buys?|buying|purchases?|purchasing|procures?|procuring)\b"
                 rf".{{0,80}}?from\b.{{0,30}}?\b{re.escape(other)}\b",
                 text_lower,
             )
@@ -606,7 +606,13 @@ def _graph_direct_answer(scored_facts: list, question: str, kg=None) -> dict | N
 
     # Two-hop BEFORE score guard: importer(A)→SOURCED_FROM→source(B)→IMPOSED/LIFTED→restriction(C)
     # Runs before the ≥4 threshold because SOURCED_FROM facts score low on restriction queries.
-    if (kg is not None and
+    # Compound questions ("X and what did Y impose?") are handled by the compound handler below.
+    _two_hop_is_compound = (
+        re.search(r'\band\b', q_lower) and
+        re.search(r'\b(impos\w*|prohibit\w*)\b', q_lower) and
+        re.search(r'\b(source\w*|import\w*)\b', q_lower)
+    )
+    if (kg is not None and not _two_hop_is_compound and
             re.search(r'\b(restrict\w*|ban\w*|sanction\w*|affect\w*|impact\w*)\b', q_lower) and
             re.search(r'\b(import\w*|source\w*|grain|wheat|food|supply)\b', q_lower)):
         q_toks = set(re.findall(r'\b\w{3,}\b', q_lower))
@@ -704,11 +710,30 @@ def _graph_direct_answer(scored_facts: list, question: str, kg=None) -> dict | N
                 )
 
             if action_edges:
+                # Prefer specific commodity over generic "export restriction"
+                _gen = {"export restriction", "export ban", "trade restriction",
+                        "import restriction", "export quota", ""}
+                def _spec(e): return 0 if e.get("object", "").lower().strip() in _gen else 1  # noqa: E731
+                action_edges.sort(key=_spec, reverse=True)
+                # If only generic IMPOSED exists, check LIFTED for specific-commodity evidence
+                # (a lifted ban implies an earlier imposition of that specific commodity)
+                if _spec(action_edges[0]) == 0 and re.search(
+                        r'\b(impos\w*|ban\w*|restrict\w*|prohibit\w*)\b', q_lower):
+                    lifted_spec = [
+                        le for le in kg.edges
+                        if le.get("subject", "").lower() == anchor_lo
+                        and le.get("predicate") == "LIFTED"
+                        and _spec(le) == 1
+                    ]
+                    if lifted_spec:
+                        action_edges = [lifted_spec[0]]
                 e = action_edges[0]
-                parts.append(
-                    f"{anchor} {e.get('predicate', '').lower()} "
-                    f"{e.get('object', '')}"
-                )
+                pred = e.get("predicate", "").lower()
+                obj = e.get("object", "")
+                if pred == "lifted":
+                    parts.append(f"{anchor} imposed {obj} (later lifted)")
+                else:
+                    parts.append(f"{anchor} {pred} {obj}")
                 edges_used.append(e)
             else:
                 pred_word = (
