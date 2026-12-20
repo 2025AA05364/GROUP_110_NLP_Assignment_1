@@ -135,7 +135,7 @@ Key endpoints:
 ```bash
 curl -X POST http://localhost:8000/api/query \
   -H "Content-Type: application/json" \
-  -d '{"question": "Which country sourced grain from Brazil after disruptions in the Black Sea?", "mode": "compare"}'
+  -d '{"question": "What role did the Black Sea Grain Initiative play for Ukraine?", "mode": "compare"}'
 ```
 
 ### Option C – Evaluation script
@@ -152,7 +152,7 @@ Outputs:
 
 **Accuracy methodology note:** The evaluation uses keyword-based hint matching (presence of expected terms like dates, country names) as a proxy metric. This measures factual recall rather than full semantic correctness and should not be interpreted as a calibrated accuracy score. It is a reproducible proxy for relative comparison between Vector-only and Graph RAG modes.
 
-**Latency measurement scope:** Latency is measured with `time.monotonic()` wrapping the full `hybrid_ask()` call (evaluate.py lines 196–198). This includes FAISS similarity search, knowledge graph traversal, entity matching, and — for questions where the graph-synthesized path is triggered — flan-t5-small ONNX forward passes for both encoder and decoder. Questions that resolve via graph-direct or graph-validated modes (no T5 generation) report lower latencies (~0.02–0.05 s); questions requiring T5 synthesis report higher latencies (~0.10–0.20 s). The reported average of ~0.13 s covers the full pipeline end-to-end.
+**Latency measurement scope:** Latency is measured with `time.monotonic()` wrapping the full `hybrid_ask()` call (evaluate.py lines 196–198). This includes FAISS similarity search, knowledge graph traversal, entity matching, and — for questions where the graph-synthesized path is triggered — flan-t5-small ONNX forward passes for both encoder and decoder. Questions that resolve via graph-direct or graph-validated modes (no T5 generation) report lower latencies (~0.02–0.05 s); questions requiring T5 synthesis report higher latencies (~0.10–0.20 s). The reported average of ~0.096 s covers the full pipeline end-to-end.
 
 Run a single ad-hoc question:
 ```bash
@@ -197,29 +197,41 @@ Total chunks in corpus: **373**
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    User Interface (Streamlit)                │
-│  File upload ──▶ Retrieval mode toggle ──▶ Q&A + Downloads  │
-└───────────────────────┬─────────────────────────────────────┘
-                        │ direct Python calls or REST (FastAPI)
-          ┌─────────────▼──────────────────────┐
-          │        FastAPI Backend (api.py)     │
-          │  /ingest  /query  /stats  /triples  │
-          └──────┬────────────────┬─────────────┘
-                 │                │
-        ┌────────▼──────┐  ┌──────▼───────────────┐
-        │  Vector Store  │  │   Knowledge Graph     │
-        │  FAISS index   │  │   NetworkX / in-mem   │
-        │  all-MiniLM    │  │   SPO triples         │
-        └────────┬───────┘  └──────┬────────────────┘
-                 └────────┬────────┘
-                          │ hybrid scoring
-                 ┌────────▼────────┐
-                 │   LLM (local)   │
-                 │  flan-t5-small  │
-                 │   (ONNX/CPU)    │
-                 └─────────────────┘
+┌───────────────────────────────┐   ┌───────────────────────────────┐
+│  Streamlit Web Interface       │   │  FastAPI REST Backend          │
+│  app.py                        │◄─►│  api.py                        │
+│  File upload · Mode toggle     │   │  /ingest /query /stats         │
+│  Q&A panel · Analytics         │   │  /triples · Swagger :8000/docs │
+│  Direct Python import          │   │  Programmatic / batch access   │
+│  (in-process, no HTTP overhead)│   │                                │
+└───────────────┬────────────────┘   └───────────────┬────────────────┘
+                │  both import the same service layer │
+                └─────────────────┬───────────────────┘
+      ┌──────────────────────────▼─────────────────────────────┐
+      │          Shared Python Service Layer                    │
+      │          rag.py  ·  kg_rag.py                          │
+      │  embed() · search() · hybrid_retrieve()                │
+      │  _graph_direct_answer()                                │
+      │  graph-direct | graph-validated | graph-synthesized    │
+      │  source fallback | Insufficient Evidence               │
+      └────────┬────────────────────┬──────────────────────────┘
+               │                    │
+   ┌───────────▼──────┐  ┌──────────▼───────────────────────┐
+   │  Vector Store     │  │  Knowledge Graph                  │
+   │  FAISS IndexFlatIP│  │  90 nodes · 221 edges (in-memory) │
+   │  all-MiniLM-L6-v2 │  │  10 predicates                    │
+   │  384-dim, 373 vecs│  │  EntityDisambiguator              │
+   └───────────┬───────┘  └──────────┬────────────────────────┘
+               └──────────┬──────────┘
+                          │  hybrid score = 0.75v + 0.25g
+               ┌──────────▼──────────────────┐
+               │  flan-t5-small (ONNX / CPU)  │
+               │  Generative: answer synthesis │
+               │  Classification: entity verify│
+               └─────────────────────────────┘
 ```
+
+**Key architecture note:** Streamlit (`app.py`) and FastAPI (`api.py`) are **separate integration surfaces** that both import the same shared service layer (`rag.py`, `kg_rag.py`). Streamlit calls the service layer directly in-process (no HTTP overhead for the interactive UI). FastAPI exposes the same logic as REST endpoints for external or batch clients. Neither is a middleware for the other — they are parallel surfaces over a shared backend.
 
 ---
 
@@ -323,28 +335,33 @@ The graph is built once from `output/chunks.json` at startup. Uploaded documents
 #### Proposed enhancement: versioned triples, supersession, and contradiction detection
 
 **3.1 Versioned triple schema.**  
-Every edge record gains new fields to support temporal validity:
+Every edge record gains new fields to support temporal validity and policy identity:
 
 ```json
 {
   "version_id": "sha256:<first8chars>_<iso8601_timestamp>",
+  "policy_id": "india_non-basmati-white-rice",
+  "policy_status": "non-basmati-white-rice-export-ban",
   "superseded_by": null,
   "source_date": "2025-09-01",
-  "effective_date": "2025-08-15"
+  "effective_start": "2023-07-20",
+  "effective_end": null
 }
 ```
 
-`version_id` is derived from SHA-256 of the source URL concatenated with the publication date extracted from the document metadata. `source_date` is the **publication date** of the document — when the information was reported, not when the policy took effect. `effective_date` is the **policy effective date** — parsed from the document body by scanning for date expressions near action verbs (IMPOSED, LIFTED, BANNED) using a date regex (e.g., "effective from 15 August 2025", "as of 1 September 2024"). These two dates are explicitly distinct:
-
 | Field | Meaning | Source |
 |-------|---------|--------|
+| `version_id` | Unique identifier for this triple instance | SHA-256 of chunk text + ISO-8601 timestamp |
+| `policy_id` | Canonical identity: `{subject}_{commodity}` — groups IMPOSED and LIFTED edges for the same commodity regardless of phrasing differences | Computed at triple-add time |
+| `policy_status` | Per-triple action description: `{object_normalized}` in lowercase with spaces replaced by hyphens — the value compared within a `policy_id` group for contradiction detection | Computed at triple-add time |
 | `source_date` | When the document was published | Filename, URL path, or first-page metadata |
-| `effective_date` | When the policy came into force | In-text date expression near the action verb |
+| `effective_start` | When the policy came into force | In-text date expression near the action verb |
+| `effective_end` | When the policy was lifted or expired; `null` if still active | In-text date expression paired with LIFTED/REMOVED predicates |
 
-Triples without a parseable `effective_date` fall back to `source_date` as a conservative approximation; triples without either receive `source_date = "0000-00-00"` and are treated as lowest-precedence.
+Triples without a parseable `effective_start` leave the field as `null`. The `source_date` is **never** substituted for `effective_start` when the effective date is unknown — doing so would conflate publication timing with policy enactment and produce spurious temporal-conflict flags.
 
 **Temporal query handling.**  
-The supersession rule (keep the most recent triple as canonical) applies to queries about the **current state**. For historical or time-range queries ("Was there a ban in 2023?", "What restrictions existed before the Ukraine war?"), a `historical_query` flag bypasses supersession and returns all matching triples within the specified date range, ordered by `effective_date`. This prevents `superseded_by` from silently hiding past facts that are still historically valid and relevant to the query.
+The supersession rule applies to queries about the **current state**. For historical or time-range queries ("Was there a ban in 2023?"), a `historical_query` flag bypasses supersession and returns all matching triples within the specified date range, ordered by `effective_start`.
 
 **3.2 Incremental ingestion.**  
 Before adding a newly extracted triple T_new = (s, p, o):
@@ -356,34 +373,25 @@ This ensures that if the same passage appears in both Document A and Document B,
 2. Search for existing triples with the same (s, p, o). If found and `T_existing.source_date < T_new.source_date`, mark `T_existing.superseded_by = T_new.version_id`. The existing edge is retained in the graph for provenance (accessible via `include_history=True`) but is excluded from default query traversal.
 
 **3.3 Contradiction detection.**  
-A contradiction is defined as two active (non-superseded) triples that share (subject, predicate) but have mutually exclusive objects. Mutual exclusivity is predicate-dependent:
+A contradiction is defined as two active (non-superseded) triples that share the same `policy_id`, have mutually exclusive `policy_status` values, and whose active periods overlap. Three independent checks must all pass before two triples are flagged:
 
-| Predicate | Contradiction rule |
-|-----------|-------------------|
-| IMPOSED, LIFTED | Flag only when two triples share the same commodity (extracted from the object string) but have different outcome objects — e.g., "India LIFTED wheat ban" and "India LIFTED wheat trade restriction" may be duplicates; "India LIFTED wheat ban" and "India LIFTED rice ban" affect different commodities and are **not** a contradiction |
-| SOURCED_FROM | Multi-valued by nature; no contradiction (a country legitimately sources from multiple suppliers) |
-| EXCEPTED_FOR | Multi-valued by design; no contradiction |
-| ADDRESSED, ENABLED | Additive; no contradiction |
+| Check | Rule |
+|-------|------|
+| **Policy identity** | Triples must share the same `policy_id` (`{subject}_{commodity}`). |
+| **Temporal validity** | `_active_periods_overlap` returns `"indeterminate"` if either `effective_start` is null — routed to human review, never to confirmed-contradiction list. When both dates are null, the triples may corroborate each other factually but temporal overlap cannot be established, so they are also not flagged as contradictions. |
+| **Mutual exclusion** | `policy_status` strings are normalised (hyphens → spaces, lowercase) before comparing against antonym pairs using whole-word regex matching to prevent substring false positives (e.g., `"ban"` matching inside `"no ban"`). |
 
-Commodity extraction is a lightweight regex pass over the object string that looks for grain/commodity terms (wheat, rice, maize, soya, fertilizer, broken rice, rapeseed, etc.). Two triples are only flagged as contradictory if their extracted commodity terms overlap. This avoids the false-positive case where India legitimately LIFTED both a wheat export ban and a rice export ban as separate independent policy events.
+| Predicate | Rule |
+|-----------|------|
+| IMPOSED, LIFTED | IMPOSED + LIFTED where IMPOSED `effective_start` < LIFTED `effective_start` → **policy transition** (routed to review as `"policy_transition"`, not flagged as contradiction). Date-conflict check requires both same `policy_status` **and** same predicate to avoid misclassifying IMPOSED/LIFTED pairs before the transition check. |
+| SOURCED\_FROM | Multi-valued by nature — **no contradiction** |
+| EXCEPTED\_FOR | Multi-valued by design — **no contradiction** |
+| ADDRESSED, ENABLED | Additive predicates — **no contradiction** |
 
-Detection runs as a post-ingest pass:
-1. Group active triples by (subject, predicate).
-2. For point-in-time predicates (IMPOSED, LIFTED), extract the commodity from each object string. Sub-group by commodity. Flag sub-groups where the set of distinct objects has cardinality > 1 after deduplication by string similarity.
-3. Apply the recency rule within each flagged sub-group: retain the triple with the latest `source_date` as canonical; demote the others to `superseded_by = canonical.version_id`.
-4. Log all conflicts to `output/contradictions.jsonl`:
-```json
-{"subject": "India", "predicate": "LIFTED", "commodity": "rice",
- "canonical_object": "broken rice export ban",
- "canonical_source_date": "2025-03-07", "superseded_objects": ["rice export ban"],
- "superseded_source_dates": ["2024-11-01"], "conflict_type": "point_in_time_object_mismatch"}
-```
+Contradictions and human-review cases are logged to `output/contradictions.jsonl`.
 
 **3.4 Human-review interface.**  
-A `/api/contradictions` endpoint (FastAPI) exposes the contradiction log. Each entry includes the two conflicting evidence quotes so a domain expert can verify the automatic resolution. If the expert overrides the recency rule (e.g., because a newer document is a preliminary estimate, not a final policy announcement), they POST a manual `canonical_version_id` which is persisted and respected on subsequent re-ingestion.
-
-**Scaling consideration.**  
-For a corpus growing by hundreds of documents per month, the contradiction-detection pass is O(E) in the number of active edges — linear, not quadratic — because it operates on pre-grouped (subject, predicate) buckets rather than all-pairs comparison. The fingerprint index ensures only new chunks trigger extraction, keeping incremental ingestion cost proportional to document delta rather than total corpus size.
+A `/api/contradictions` endpoint exposes the contradiction log. Each entry includes both conflicting evidence quotes. A domain expert can override the recency suggestion by POSTing a manual `canonical_version_id`.
 
 ---
 

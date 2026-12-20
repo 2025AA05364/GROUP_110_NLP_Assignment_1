@@ -29,7 +29,7 @@ def embed(texts):
     batch = tok.encode_batch(texts)
     ids = np.array([e.ids for e in batch], dtype=np.int64)
     if ids.shape[1] > 256:
-        raise ValueError("Please shorten the input to 254 tokens.")
+        raise ValueError("Please shorten the input to 256 tokens.")
     mask = np.array([e.attention_mask for e in batch], dtype=np.int64)
     states = model("model").run(
         None,
@@ -112,7 +112,7 @@ def generate(q, hits):
 def ask(q):
     hits = search(q, 5)
     if hits[0]["score"] < 0.32:
-        return dict(answer="Insufficient evidence", evidence=hits[:5], context_ids=[])
+        return dict(answer="Insufficient evidence — no closely-matching passages found in the corpus for this query. The vector similarity score is below the retrieval threshold. Try Graph RAG mode, which can reason across multiple documents for multi-hop questions.", evidence=hits[:5], context_ids=[])
     rows = json.loads((base / "sentences.json").read_text())
     sentences = [r[0] for r in rows]
     candidates = {sent: chunks[i] for sent, i in rows}
@@ -136,7 +136,7 @@ def ask(q):
         if not any(r["chunk_id"] == h["chunk_id"] for r in ranked):
             ranked.append(h)
     if ranked[0]["score"] < 0.65:
-        return dict(answer="Insufficient evidence", context_ids=[], evidence=ranked)
+        return dict(answer="Insufficient evidence — the retrieved passages do not contain a high-confidence answer for this query. The best-matching passage scored below the confidence threshold. Graph RAG mode may answer this question using knowledge-graph reasoning.", context_ids=[], evidence=ranked)
     passage = ranked[0]["passage"]
     draft = generate(q, ranked).strip()
     supported = (

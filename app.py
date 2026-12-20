@@ -643,9 +643,9 @@ with query_col:
             </div>
             """)
             samples = [
-                "Which country sourced grain from Brazil after disruptions in the Black Sea?",
+                "What did FAO report about food prices after the Black Sea crisis?",
                 "When did India lift the broken rice export ban?",
-                "What exceptions were made to India's wheat export ban?",
+                "Which countries relied on Ukraine and Russia for wheat imports?",
                 "What role did the Black Sea Grain Initiative play for Ukraine?",
             ]
             c1, c2 = st.columns(2)
