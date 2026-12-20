@@ -3,6 +3,13 @@
 **Assignment 1 – GS-2 | BITS Pilani WILP**  
 Domain: *News & Geopolitics (international events, policy timelines)*
 
+> **⚠️ ONNX model files are not included in this ZIP (~176 MB total).**  
+> Run the following command once after extracting to download them automatically:
+> ```bash
+> python fetch_models.py
+> ```
+> This downloads `model.onnx`, `t5_encoder_model_quantized.onnx`, `t5_decoder_model_quantized.onnx`, and their tokenizer files from HuggingFace into the `models/` folder. The app will not start without them. See **Step 4** below for expected output.
+
 ---
 
 ## Team & Task Ownership
